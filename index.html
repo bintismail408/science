@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Science & Technology: Fruits | Tanzania Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9e2 0%, #e7f0cf 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1f2f1c;
+            line-height: 1.5;
+            padding: 1.5rem;
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 240, 0.85);
+            border-radius: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 20, 0, 0.2);
+            backdrop-filter: blur(1px);
+            overflow: hidden;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* Header with Tanzania spirit */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 3px solid #f5b042;
+            padding-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #2c5e2a, #d48f2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #2d4a1e;
+            font-weight: 500;
+            background: #fef5e0;
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+        }
+
+        /* two column layout for definition + types */
+        .science-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            flex: 1;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+            border: 1px solid #cfe3b5;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.9rem;
+            border-left: 8px solid #e68a2e;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #2a5c2a;
+        }
+
+        .def-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .def-highlight {
+            background: #eef4c3;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .types-list {
+            list-style-type: none;
+        }
+
+        .types-list li {
+            background: #f9f2df;
+            margin: 0.7rem 0;
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #f5a623;
+        }
+
+        .types-list li strong {
+            color: #b4621a;
+            min-width: 115px;
+        }
+
+        .fruit-emoji {
+            font-size: 1.4rem;
+        }
+
+        /* Quiz section */
+        .quiz-container {
+            background: #2e3b2c;
+            background: linear-gradient(125deg, #1f3b1a, #2e5429);
+            border-radius: 2rem;
+            padding: 2rem;
+            color: white;
+            margin-top: 1.5rem;
+            box-shadow: 0 18px 28px rgba(0,0,0,0.2);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed #f7c56e;
+            padding-bottom: 0.8rem;
+        }
+
+        .quiz-header h2 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-area {
+            background: #fdbb4c;
+            color: #1f3b1a;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .quiz-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .question-item {
+            background: rgba(255,255,245,0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid #85b874;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .q-num {
+            background: #f5a623;
+            color: #1f3b1a;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 0.6rem 0 0.3rem 0;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef3da;
+            color: #1f2f1c;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            font-weight: 500;
+        }
+
+        .option-label:hover {
+            background: #ffe2a4;
+            transform: scale(0.98);
+        }
+
+        input[type="radio"] {
+            accent-color: #e68a2e;
+            width: 18px;
+            height: 18px;
+        }
+
+        .feedback {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            padding-left: 0.3rem;
+            font-style: italic;
+            color: #ffecb3;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #f5bc70;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c4724;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #ffa82b;
+            transform: translateY(-2px);
+        }
+
+        .reset-btn {
+            background: #4a6b3f;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: #2d4a1e;
+        }
+
+        .result-area {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+            background: #00000055;
+            padding: 0.6rem;
+            border-radius: 60px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #476b3a;
+            border-top: 1px solid #bbd2a5;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 750px) {
+            .main-container {
+                padding: 1rem;
+            }
+            .card h2 {
+                font-size: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .options {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="hero">
+        <h1>🍍 Science & Technology 🥭</h1>
+        <p>📚 Fruits | For Tanzanian Students | Botany & Agriculture Insight</p>
+        <div style="margin-top: 8px; font-size:0.9rem;">🌿 From the tropics to your classroom — explore the world of fruits 🌿</div>
+    </div>
+
+    <!-- Definition + Types Section -->
+    <div class="science-grid">
+        <!-- Definition Card -->
+        <div class="card">
+            <h2>📖 Definition of a Fruit</h2>
+            <div class="def-text">
+                In botanical science, a <span class="def-highlight">fruit</span> is the mature, ripened <strong>ovary</strong> of a flowering plant, usually containing seeds. 
+                After fertilization, the ovary wall develops into the <strong>pericarp</strong> (skin, flesh, and core). Fruits protect seeds and help in their dispersal by wind, water, or animals.
+            </div>
+            <div class="def-text">
+                🌱 In everyday language (and agriculture), we often call "fruits" sweet, fleshy plant parts eaten fresh, but scientifically, items like tomatoes, 
+                cucumbers, and avocados are also fruits! Understanding fruit structure helps Tanzanian agri-tech and food science.
+            </div>
+            <div style="background: #e0f0da; border-radius: 1rem; padding: 0.6rem; margin-top: 1rem; text-align: center;">
+                💡 <strong>Key fact:</strong> A fruit develops from the flower's ovary after pollination, while vegetables come from other plant parts (roots, stems, leaves).
+            </div>
+        </div>
+
+        <!-- Types of Fruit Card -->
+        <div class="card">
+            <h2>🍎 Types of Fruits</h2>
+            <p style="margin-bottom: 1rem;">Botanists classify fruits into three main groups based on origin and structure:</p>
+            <ul class="types-list">
+                <li><span class="fruit-emoji">🍒</span> <strong>Simple Fruits:</strong> Develop from a single ovary of one flower. <br> <em>E.g., mangoes, peaches, bananas, tomatoes.</em></li>
+                <li><span class="fruit-emoji">🍓</span> <strong>Aggregate Fruits:</strong> Form from multiple ovaries of a single flower. <br> <em>E.g., strawberries, raspberries.</em></li>
+                <li><span class="fruit-emoji">🍍</span> <strong>Multiple Fruits:</strong> Develop from the fused ovaries of many flowers clustered together. <br> <em>E.g., pineapple, jackfruit, breadfruit.</em></li>
+            </ul>
+            <div style="margin-top: 1rem; background: #fdf3e0; border-radius: 1rem; padding: 0.8rem;">
+                🌍 <strong>Local Tanzanian examples:</strong> <br> 
+                ➜ <strong>Simple:</strong> Mangoes (Alphonso, Dodo), Oranges, Papayas. <br>
+                ➜ <strong>Aggregate:</strong> Wild custard apple (Annona). <br>
+                ➜ <strong>Multiple:</strong> Pineapple from Bagamoyo & Morogoro, Jackfruit.
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ SECTION: 10 questions -->
+    <div class="quiz-container" id="quizApp">
+        <div class="quiz-header">
+            <h2>🧪 Knowledge Check 🍌 <span style="font-size: 1rem;">(10 Science Questions)</span></h2>
+            <div class="score-area" id="scoreDisplay">Score: 0 / 10</div>
+        </div>
+        <div id="questionsContainer" class="quiz-questions"></div>
+        <div class="quiz-buttons">
+            <button id="submitQuiz">✅ Submit Answers</button>
+            <button id="resetQuiz" class="reset-btn">🔄 Reset Quiz</button>
+        </div>
+        <div id="resultMessage" class="result-area"></div>
+        <div style="font-size: 0.8rem; text-align: center; margin-top: 0.8rem; opacity: 0.8;">🎓 Based on Tanzanian Secondary School Science Syllabus (Botany & Agriculture)</div>
+    </div>
+    <footer>
+        🌿 <strong>Darasa la Sayansi na Teknolojia</strong> | Empowering young Tanzanian scientists | Learn, explore & grow with fruits knowledge
+    </footer>
+</div>
+
+<script>
+    // ---------- QUIZ DATA (10 questions about fruits: definition, types & science) ----------
+    const quizData = [
+        {
+            question: "What is a fruit in BOTANICAL terms?",
+            options: [
+                "A sweet edible plant part",
+                "The mature ovary of a flowering plant, containing seeds",
+                "Any part of a plant that is colorful",
+                "The root of a plant after flowering"
+            ],
+            correct: 1
+        },
+        {
+            question: "Which of the following is a SIMPLE fruit?",
+            options: [
+                "Pineapple",
+                "Strawberry",
+                "Mango",
+                "Jackfruit"
+            ],
+            correct: 2
+        },
+        {
+            question: "Fruits that develop from multiple ovaries of a SINGLE flower are called?",
+            options: [
+                "Multiple fruits",
+                "Aggregate fruits",
+                "Simple fruits",
+                "Dry fruits"
+            ],
+            correct: 1
+        },
+        {
+            question: "Which fruit is a classic example of a MULTIPLE fruit (many flowers fused)?",
+            options: [
+                "Apple",
+                "Banana",
+                "Pineapple",
+                "Cherry"
+            ],
+            correct: 2
+        },
+        {
+            question: "In Tanzania, which of these fruits is scientifically classified as a SIMPLE fruit?",
+            options: [
+                "Jackfruit",
+                "Raspberry",
+                "Papaya (pawpaw)",
+                "Pineapple"
+            ],
+            correct: 2
+        },
+        {
+            question: "What part of the flower develops into the fruit's pericarp?",
+            options: [
+                "Ovary wall",
+                "Stamen",
+                "Petal",
+                "Sepal"
+            ],
+            correct: 0
+        },
+        {
+            question: "Which of the following is an AGGREGATE fruit?",
+            options: [
+                "Orange",
+                "Strawberry",
+                "Mango",
+                "Watermelon"
+            ],
+            correct: 1
+        },
+        {
+            question: "From an agricultural perspective, why are fruits important for seed dispersal?",
+            options: [
+                "They always float on water",
+                "They attract animals that eat and spread seeds",
+                "They kill surrounding plants",
+                "They never contain seeds"
+            ],
+            correct: 1
+        },
+        {
+            question: "Which statement is TRUE about fruits and vegetables?",
+            options: [
+                "All fruits are sweet and all vegetables are savory",
+                "Botanically, tomato is a fruit, but culinarily it's used as a vegetable",
+                "Fruits never grow on trees",
+                "Vegetables always come from flowers"
+            ],
+            correct: 1
+        },
+        {
+            question: "Which of these fruits is a common TANZANIAN crop and botanically a multiple fruit?",
+            options: [
+                "Banana (simple fruit)",
+                "Jackfruit (multiple fruit)",
+                "Orange (hesperidium - simple)",
+                "Avocado (berry - simple)"
+            ],
+            correct: 1
+        }
+    ];
+
+    // Render quiz dynamically
+    const questionsContainer = document.getElementById('questionsContainer');
+    const submitBtn = document.getElementById('submitQuiz');
+    const resetBtn = document.getElementById('resetQuiz');
+    const scoreDisplaySpan = document.getElementById('scoreDisplay');
+    const resultMsgDiv = document.getElementById('resultMessage');
+
+    // Store user selections (array of selected option index, -1 means none selected)
+    let userSelections = new Array(quizData.length).fill(null);
+
+    // Render all questions with radio groups
+    function renderQuiz() {
+        questionsContainer.innerHTML = '';
+        quizData.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.classList.add('question-item');
+            
+            // Question text with number
+            const qTextDiv = document.createElement('div');
+            qTextDiv.classList.add('question-text');
+            qTextDiv.innerHTML = `<span class="q-num">${idx+1}</span> <span>${item.question}</span>`;
+            
+            // Options container
+            const optionsDiv = document.createElement('div');
+            optionsDiv.classList.add('options');
+            
+            // create radio options
+            item.options.forEach((opt, optIndex) => {
+                const radioId = `q${idx}_opt${optIndex}`;
+                const label = document.createElement('label');
+                label.setAttribute('for', radioId);
+                label.classList.add('option-label');
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question${idx}`;
+                radio.value = optIndex;
+                radio.id = radioId;
+                // load saved selection if exists
+                if (userSelections[idx] === optIndex) {
+                    radio.checked = true;
+                }
+                
+                // event listener to update userSelections
+                radio.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        userSelections[idx] = optIndex;
+                        // also clear any previous feedback messages visually? optional
+                        const fbDiv = qDiv.querySelector('.feedback');
+                        if (fbDiv) fbDiv.innerHTML = ''; // clear old hint after new selection
+                    }
+                });
+                
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(opt));
+                optionsDiv.appendChild(label);
+            });
+            
+            // Feedback area (show after submission maybe, but we will show after checking)
+            const feedbackSpan = document.createElement('div');
+            feedbackSpan.classList.add('feedback');
+            feedbackSpan.id = `fb_${idx}`;
+            
+            qDiv.appendChild(qTextDiv);
+            qDiv.appendChild(optionsDiv);
+            qDiv.appendChild(feedbackSpan);
+            questionsContainer.appendChild(qDiv);
+        });
+    }
+
+    // calculate score and show results + feedback per question
+    function calculateAndDisplayScore() {
+        let score = 0;
+        // first check each question
+        for (let i = 0; i < quizData.length; i++) {
+            const selected = userSelections[i];
+            const correctIndex = quizData[i].correct;
+            const isCorrect = (selected !== null && selected === correctIndex);
+            if (isCorrect) score++;
+            
+            // feedback message per question
+            const feedbackDiv = document.getElementById(`fb_${i}`);
+            if (feedbackDiv) {
+                if (selected === null) {
+                    feedbackDiv.innerHTML = '⚠️ Not answered yet. Review the topic!';
+                    feedbackDiv.style.color = "#ffcc88";
+                } else if (selected === correctIndex) {
+                    feedbackDiv.innerHTML = '✅ Correct! Great job.';
+                    feedbackDiv.style.color = "#c6ffb3";
+                } else {
+                    const correctAnswerText = quizData[i].options[correctIndex];
+                    feedbackDiv.innerHTML = `❌ Incorrect. The right answer is: "${correctAnswerText}". Keep learning!`;
+                    feedbackDiv.style.color = "#ffc2a1";
+                }
+            }
+        }
+        
+        // Update score display
+        scoreDisplaySpan.innerText = `Score: ${score} / ${quizData.length}`;
+        
+        // result message with encouragement
+        if (score === 10) {
+            resultMsgDiv.innerHTML = "🌟⭐ PERFECT! You're a fruit science champion! 🌟⭐ Keep exploring botany!";
+        } else if (score >= 7) {
+            resultMsgDiv.innerHTML = "👍 Well done! You have good knowledge of fruits. Review the missed ones to become expert!";
+        } else if (score >= 5) {
+            resultMsgDiv.innerHTML = "📚 Good attempt! Study the definition & types of fruits again. You'll improve! 💪";
+        } else {
+            resultMsgDiv.innerHTML = "🌱 Don't worry! Re-read the notes about fruit types and botany. Try again — you can do it! 📖";
+        }
+        
+        // Also highlight radio group correctness? optionally highlight border of correct/wrong?
+        // additional visual: optional but nice: style the question item border?
+        for (let i = 0; i < quizData.length; i++) {
+            const qItem = document.querySelectorAll('.question-item')[i];
+            if (qItem) {
+                const selected = userSelections[i];
+                const correctIdx = quizData[i].correct;
+                if (selected !== null && selected === correctIdx) {
+                    qItem.style.borderLeft = "6px solid #99dd77";
+                } else if (selected !== null && selected !== correctIdx) {
+                    qItem.style.borderLeft = "6px solid #ffaa77";
+                } else {
+                    qItem.style.borderLeft = "6px solid #ffda99";
+                }
+            }
+        }
+    }
+    
+    // function to reset completely (clear selections, reset UI, remove feedback, border)
+    function resetQuiz() {
+        // reset user selections array
+        userSelections.fill(null);
+        // re-render fresh to clear all radio states
+        renderQuiz();
+        // reset score display & result message
+        scoreDisplaySpan.innerText = `Score: 0 / ${quizData.length}`;
+        resultMsgDiv.innerHTML = '';
+        // clear any feedback messages and border for all
+        for (let i = 0; i < quizData.length; i++) {
+            const fbDiv = document.getElementById(`fb_${i}`);
+            if (fbDiv) fbDiv.innerHTML = '';
+            const qItem = document.querySelectorAll('.question-item')[i];
+            if (qItem) qItem.style.borderLeft = "1px solid #85b874";
+        }
+        // Also reset any lingering radio check by re-rendering, already done.
+        // Additional ensure no leftover highlight
+    }
+    
+    // submit action: compute score & show feedback, but keep answers visible
+    function submitQuiz() {
+        // Make sure that any radio selection is already synced via event listeners. However there might be case where
+        // someone didn't trigger change? but we already update userSelections onChange.
+        // Additional sync: manually read all radio groups to be 100% safe (especially if reset recreated dom)
+        for (let i = 0; i < quizData.length; i++) {
+            const radios = document.getElementsByName(`question${i}`);
+            let selectedVal = null;
+            for (let j = 0; j < radios.length; j++) {
+                if (radios[j].checked) {
+                    selectedVal = parseInt(radios[j].value);
+                    break;
+                }
+            }
+            if (selectedVal !== null && selectedVal !== undefined) {
+                userSelections[i] = selectedVal;
+            } else if (selectedVal === undefined) {
+                // keep existing null if no radio selected
+            }
+        }
+        calculateAndDisplayScore();
+    }
+    
+    // initialize rendering & attach events
+    renderQuiz();
+    
+    submitBtn.addEventListener('click', submitQuiz);
+    resetBtn.addEventListener('click', () => {
+        resetQuiz();
+        // after reset re-sync any extra leftover fields to pristine state
+        // sync userSelections already null and re-rendered
+        // Also explicitly remove any leftover result message and score.
+        scoreDisplaySpan.innerText = `Score: 0 / ${quizData.length}`;
+        resultMsgDiv.innerHTML = '';
+        for (let i = 0; i < quizData.length; i++) {
+            const fbDiv = document.getElementById(`fb_${i}`);
+            if (fbDiv) fbDiv.innerHTML = '';
+            const qItem = document.querySelectorAll('.question-item')[i];
+            if (qItem) qItem.style.borderLeft = "1px solid #85b874";
+        }
+    });
+    
+    // Optionally, if any prior selections due to browser back, but fine.
+    // Also add responsive touch-friendly.
+</script>
+</body>
+</html>
